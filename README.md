@@ -37,7 +37,11 @@ everyday jobs, from splitting and merging to signing and summarizing, **entirely
 - **Free, for good.** No trial, no paid tier, no ads, no account. MIT licensed.
 - **Private by design.** Documents never leave your machine. No analytics, no tracking.
 - **Works offline.** Every tool works without the internet, including the AI once it's downloaded.
-- **Fast and native.** A small, quick desktop app for Windows, macOS and Linux.
+- **Fast and native.** A small, quick desktop app for Windows, macOS and Linux.\
+
+## I'm trying to install it, but my system says it's from an unidentified developer. Are you trying to hack me?
+
+No, I'm just broke. With desktop applications for both Mac and Windows, you need to pay for a "code-signing certificate" or a developer account, to prove your identity. I can't afford that yet, so your system warns you the first time you run it. You can safely ignore the warning and run the app.
 
 ## Features
 
