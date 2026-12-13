@@ -1,0 +1,87 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MintPDF",
+  "version": "2.0.0",
+  "identifier": "app.mintpdf.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "MintPDF",
+        "width": 1200,
+        "height": 860,
+        "minWidth": 820,
+        "minHeight": 600,
+        "dragDropEnabled": true,
+        "backgroundColor": "#14213D"
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self' 'wasm-unsafe-eval'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' blob: data:",
+        "font-src": "'self' data:",
+        "worker-src": "'self' blob:",
+        "connect-src": "'self' ipc: http://ipc.localhost mintpdf-ocr: http://mintpdf-ocr.localhost"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "Free, open-source, local-first PDF toolkit",
+    "longDescription": "MintPDF splits, merges, edits and signs PDFs on your computer. Optional local AI summarizes documents and answers questions about them without uploading anything.",
+    "copyright": "Copyright (c) 2026 The MintPDF Authors. MIT License.",
+    "license": "MIT",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "createUpdaterArtifacts": true,
+    "publisher": "The MintPDF Authors",
+    "homepage": "https://github.com/MitchellSimY/mintpdf",
+    "fileAssociations": [
+      {
+        "ext": [
+          "pdf"
+        ],
+        "name": "PDF Document",
+        "description": "PDF document",
+        "role": "Viewer",
+        "mimeType": "application/pdf"
+      }
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "signingIdentity": "-"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ2OTJFMTMyQjQyNUJBRjcKUldUM3VpVzBNdUdTMXZGa0w1bUZyUmlXR3NZdndqZ3k1OHZ6cjhja2xOTmJWcHcwOFJvRXVORXQK",
+      "endpoints": [
+        "https://github.com/MitchellSimY/mintpdf/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

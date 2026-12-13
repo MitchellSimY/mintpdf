@@ -1,0 +1,5 @@
+dist
+public/pdfjs
+public/tesseract
+src-tauri
+package-lock.json

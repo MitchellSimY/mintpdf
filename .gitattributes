@@ -1,0 +1,10 @@
+# Same line endings on every OS, so diffs stay clean for all contributors.
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.ico binary
+*.icns binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
