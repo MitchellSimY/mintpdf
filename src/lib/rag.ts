@@ -110,6 +110,11 @@ export function formatChunks(chunks: PageText[]): string {
   return out;
 }
 
+/** True if the document's text is too long to give the model in one go within `budgetTokens`. */
+export function exceedsBudget(pages: PageText[], budgetTokens: number): boolean {
+  return estimateTokens(formatChunks(pages.filter((p) => p.text.trim()))) > budgetTokens;
+}
+
 /**
  * The document text to send with a question, within `budgetTokens`.
  * The whole document if it fits; otherwise the most relevant chunks
@@ -117,9 +122,8 @@ export function formatChunks(chunks: PageText[]): string {
  */
 export function buildContext(pages: PageText[], question: string, budgetTokens: number): DocumentContext {
   const withText = pages.filter((p) => p.text.trim());
-  const whole = formatChunks(withText);
-  if (estimateTokens(whole) <= budgetTokens) {
-    return { text: whole, partial: false, pages: withText.map((p) => p.page) };
+  if (!exceedsBudget(withText, budgetTokens)) {
+    return { text: formatChunks(withText), partial: false, pages: withText.map((p) => p.page) };
   }
 
   const chunks = chunkPages(withText);

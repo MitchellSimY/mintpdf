@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { bm25, buildContext, chunkPages, estimateTokens, formatChunks, groupForSummary, tokenize } from "./rag";
+import {
+  bm25,
+  buildContext,
+  chunkPages,
+  estimateTokens,
+  exceedsBudget,
+  formatChunks,
+  groupForSummary,
+  tokenize,
+} from "./rag";
 
 const filler = (n: number, word = "lorem") => Array.from({ length: n }, (_, i) => `${word}${i % 7}`).join(" ") + ".";
 
@@ -91,5 +100,17 @@ describe("groupForSummary", () => {
     const groups = groupForSummary(pages, 700);
     expect(groups.length).toBeGreaterThan(1);
     expect(groups.flat().map((c) => c.page)).toEqual([1, 2, 3, 4, 5, 6]);
+  });
+});
+
+describe("exceedsBudget", () => {
+  it("is true only when the document's text doesn't fit the budget", () => {
+    const pages = [
+      { page: 1, text: filler(200) },
+      { page: 2, text: "   " },
+    ];
+    const tokens = estimateTokens(formatChunks([pages[0]]));
+    expect(exceedsBudget(pages, tokens)).toBe(false);
+    expect(exceedsBudget(pages, tokens - 1)).toBe(true);
   });
 });

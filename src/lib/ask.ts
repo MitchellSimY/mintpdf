@@ -6,6 +6,7 @@ import { chat, type ChatMessage } from "./ai";
 import {
   buildContext,
   estimateTokens,
+  exceedsBudget,
   formatChunks,
   groupForSummary,
   type DocumentContext,
@@ -110,6 +111,14 @@ function complete(
     signal.addEventListener("abort", cancel, { once: true });
     void finished.then(() => finish({ text, finish: signal.aborted ? "cancelled" : "stop" }));
   });
+}
+
+/**
+ * True if the document is too long for the model to read at once, so answers
+ * use selected passages and summaries are built part by part (slower).
+ */
+export function isLargeDocument(pages: PageText[], contextTokens: number): boolean {
+  return exceedsBudget(pages, contextTokens - ANSWER_TOKENS - PROMPT_OVERHEAD);
 }
 
 const isContextOverflow = (error?: string) => !!error && /context|exceed|too long|n_ctx/i.test(error);

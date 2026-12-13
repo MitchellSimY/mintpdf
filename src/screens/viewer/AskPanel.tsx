@@ -1,12 +1,12 @@
-import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import AiWarning from "../../components/AiWarning";
+import AiWarning, { LARGE_FILE_WARNING } from "../../components/AiWarning";
 import Icon from "../../components/Icon";
 import Spinner from "../../components/Spinner";
 import type { PdfFile } from "../../contexts/WorkspaceContext";
 import { aiStatus, formatSize } from "../../lib/ai";
 import { pageRuns, parseAnswer, type Inline } from "../../lib/answer";
-import { askQuestion, summarize, type AskInput, type Turn } from "../../lib/ask";
+import { askQuestion, isLargeDocument, summarize, type AskInput, type Turn } from "../../lib/ask";
 import { extractAllText, fileHash, MIN_TEXT_CHARS } from "../../lib/docText";
 import { defaultOcrLanguage, downloadOcrLanguage, ocrLanguages, ocrPages, type OcrLanguage } from "../../lib/ocr";
 import type { PageText } from "../../lib/rag";
@@ -187,6 +187,8 @@ export default function AskPanel({
   const pagesNeedingOcr =
     pages?.filter((p) => p.text.trim().length < MIN_TEXT_CHARS && !attempted.has(p.page)).map((p) => p.page) ?? [];
   const noText = !!pages && pages.every((p) => p.text.trim().length < MIN_TEXT_CHARS);
+  // Recomputed as OCR adds text, so the warning appears once the document outgrows the model.
+  const largeFile = useMemo(() => !!pages && !!model && isLargeDocument(pages, model.context), [pages, model]);
 
   return (
     <aside className="flex w-[400px] shrink-0 flex-col border-l border-(--color-border) bg-(--color-background-secondary)">
@@ -251,6 +253,8 @@ export default function AskPanel({
                 }}
               />
             )}
+
+            {largeFile && !noText && <AiWarning variant="banner" text={LARGE_FILE_WARNING} />}
 
             {pages && !noText && messages.length === 0 && (
               <div className="flex flex-col gap-2">
