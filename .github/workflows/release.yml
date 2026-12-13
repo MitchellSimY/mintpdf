@@ -1,9 +1,10 @@
 name: Release
 
 # Builds installers for every platform and attaches them to a draft GitHub
-# Release. Start it by pushing a version tag (see RELEASING.md):
+# Release. Start it either way (see RELEASING.md):
 #
-#   npm run version:bump 2.0.1 && git push && git push --tags
+#   - Push a version tag:   npm run version:bump 2.0.1 && git push && git push --tags
+#   - Or on GitHub:         Actions -> Release -> Run workflow, and type the version
 #
 # Nothing is public until the draft is published on GitHub.
 #
@@ -13,9 +14,19 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, e.g. 2.0.1. It must match the version in package.json."
+        required: true
+        type: string
 
 permissions:
   contents: write
+
+# The tag being released: the pushed tag, or "v" + the version typed in "Run workflow".
+env:
+  RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
 
 jobs:
   verify:
@@ -23,9 +34,20 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v7
+      - name: Version is valid and not released yet
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if ! [[ "${RELEASE_TAG#v}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9]+)?$ ]]; then
+            echo "::error::'${RELEASE_TAG#v}' isn't a version like 2.0.1 (or 2.1.0-1 for a pre-release)."
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_TAG" > /dev/null; then
+            echo "::error::$RELEASE_TAG has already been released. Bump the version first."
+            exit 1
+          fi
       - name: Tag matches the app version
         run: |
-          tag="${GITHUB_REF_NAME#v}"
+          tag="${RELEASE_TAG#v}"
           for v in "$(jq -r .version package.json)" "$(jq -r .version src-tauri/tauri.conf.json)" \
                    "$(grep -m1 '^version' src-tauri/Cargo.toml | cut -d'"' -f2)"; do
             if [ "$v" != "$tag" ]; then
@@ -93,11 +115,13 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
-          tagName: ${{ github.ref_name }}
+          tagName: ${{ env.RELEASE_TAG }}
+          # When started by hand, the tag is created at the commit the workflow ran on.
+          releaseCommitish: ${{ github.sha }}
           releaseName: "MintPDF __VERSION__"
           releaseBody: "See CHANGELOG.md for what's new. Installation help (these builds aren't code-signed): see the README."
           releaseDraft: true
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          prerelease: ${{ contains(env.RELEASE_TAG, '-') }}
           uploadUpdaterJson: true
           updaterJsonPreferNsis: true
           args: ${{ matrix.args }}
@@ -110,7 +134,7 @@ jobs:
       - name: Add SHA256SUMS.txt to the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ env.RELEASE_TAG }}
         run: |
           mkdir assets && cd assets
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*'

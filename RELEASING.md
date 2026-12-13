@@ -18,6 +18,7 @@
 1. Describe the changes under `## [Unreleased]` in `CHANGELOG.md` and commit.
 2. `npm run version:bump 2.0.1` — updates every version field, adds a changelog heading, commits, tags.
 3. `git push && git push --tags` — starts the **Release** workflow (about 20–30 minutes).
+   Or, after pushing the version bump, start it on GitHub: **Actions → Release → Run workflow** and type the version.
 4. On GitHub, open **Releases**, check the draft (installers, `latest.json`, `SHA256SUMS.txt`), paste the
    changelog section into the notes, and **Publish**. Installed copies see the update within a day.
 
