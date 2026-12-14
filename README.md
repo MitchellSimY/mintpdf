@@ -9,14 +9,14 @@
 Split, merge, edit and sign PDFs, and ask questions about them with AI that runs entirely on your own machine.<br/>
 No account. No subscription. No uploads.
 
-[![Latest release](https://img.shields.io/github/v/release/MitchellSimY/mintpdf?label=release&color=53ae71)](https://github.com/MitchellSimY/mintpdf/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/SimyDev/mintpdf?label=release&color=53ae71)](https://github.com/SimyDev/mintpdf/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-53ae71)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-1d1d1f)](#download)
-[![CI](https://github.com/MitchellSimY/mintpdf/actions/workflows/ci.yml/badge.svg)](https://github.com/MitchellSimY/mintpdf/actions/workflows/ci.yml)
+[![CI](https://github.com/SimyDev/mintpdf/actions/workflows/ci.yml/badge.svg)](https://github.com/SimyDev/mintpdf/actions/workflows/ci.yml)
 [![Telemetry: none](https://img.shields.io/badge/telemetry-none-53ae71)](#privacy)
 [![Built with Tauri](https://img.shields.io/badge/built%20with-Tauri%202-24c8db)](https://tauri.app)
 
-[**Website**](https://mintpdf.app) · [**Download**](https://github.com/MitchellSimY/mintpdf/releases/latest) · [Features](#features) · [On-device AI](#on-device-ai) · [Build from source](#build-from-source) · [Contributing](CONTRIBUTING.md)
+[**Website**](https://mintpdf.app) · [**Download**](https://github.com/SimyDev/mintpdf/releases/latest) · [Features](#features) · [On-device AI](#on-device-ai) · [Build from source](#build-from-source) · [Contributing](CONTRIBUTING.md)
 
 <br/>
 
@@ -99,7 +99,7 @@ access switched off.
 
 ## Download
 
-Get the latest version from [**Releases**](https://github.com/MitchellSimY/mintpdf/releases/latest) or
+Get the latest version from [**Releases**](https://github.com/SimyDev/mintpdf/releases/latest) or
 [mintpdf.app](https://mintpdf.app).
 
 | Platform                 | File                                      | Requirements                |
@@ -120,7 +120,7 @@ Get the latest version from [**Releases**](https://github.com/MitchellSimY/mintp
 [Tauri prerequisites](https://tauri.app/start/prerequisites/) for your OS.
 
 ```bash
-git clone https://github.com/MitchellSimY/mintpdf.git
+git clone https://github.com/SimyDev/mintpdf.git
 cd mintpdf
 npm install
 npm run tauri dev       # run the app with hot reload
@@ -201,7 +201,7 @@ Contributions are very welcome: bug reports, ideas, docs and code. Please read [
 and our [Code of Conduct](CODE_OF_CONDUCT.md) first. The one rule that never bends: **MintPDF stays local-first.**
 New features must never upload documents or add tracking.
 
-Found a bug? [Open an issue](https://github.com/MitchellSimY/mintpdf/issues/new/choose). Please don't attach private
+Found a bug? [Open an issue](https://github.com/SimyDev/mintpdf/issues/new/choose). Please don't attach private
 documents; a small PDF that shows the problem is perfect.
 
 ## Acknowledgements

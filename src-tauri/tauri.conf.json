@@ -51,7 +51,7 @@
     ],
     "createUpdaterArtifacts": true,
     "publisher": "The MintPDF Authors",
-    "homepage": "https://github.com/MitchellSimY/mintpdf",
+    "homepage": "https://github.com/SimyDev/mintpdf",
     "fileAssociations": [
       {
         "ext": [
@@ -77,7 +77,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ2OTJFMTMyQjQyNUJBRjcKUldUM3VpVzBNdUdTMXZGa0w1bUZyUmlXR3NZdndqZ3k1OHZ6cjhja2xOTmJWcHcwOFJvRXVORXQK",
       "endpoints": [
-        "https://github.com/MitchellSimY/mintpdf/releases/latest/download/latest.json"
+        "https://github.com/SimyDev/mintpdf/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"
