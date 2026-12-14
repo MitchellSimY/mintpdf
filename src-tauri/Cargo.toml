@@ -1,6 +1,6 @@
 [package]
 name = "mintpdf"
-version = "2.0.0"
+version = "2.0.1"
 description = "Free, open-source, local-first PDF toolkit"
 authors = ["The MintPDF Authors"]
 license = "MIT"

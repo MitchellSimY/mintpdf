@@ -4,6 +4,8 @@ All notable changes to MintPDF. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-14
+
 ## [2.0.0] - Unreleased
 
 The first open-source release of MintPDF: free, MIT licensed, no accounts.
